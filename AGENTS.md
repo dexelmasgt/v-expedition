@@ -14,11 +14,11 @@ Sitio web de agencia de viajes especializada en tours por Petén y Guatemala. Do
 - PHP ligero (`send.php` para formulario de contacto)
 - Datos desde `tours.json` con fallback inline en `script.js`
 
-### Sitio dinámico (`sitio2/`)
+### Sitio dinámico (CMS, raíz)
 - PHP 8+ con PDO + MySQL
-- Arquitectura MVC simple (models en `sitio2/models/`)
-- Admin panel en `sitio2/admin/` con login, dashboard, CRUD
-- MySQL (ver `base_de_datos.sql` para schema completo)
+- Arquitectura MVC simple (models en `models/`)
+- Admin panel en `admin/` con login, dashboard, CRUD
+- MySQL (ver `cms_database.sql` para schema completo)
 
 ---
 
@@ -32,43 +32,56 @@ v-expedition/
 ├── galeria.html            # Galería de imágenes
 ├── blog.html               # Blog
 ├── contacto.html           # Formulario de contacto
-├── styles.css              # Estilos globales (1098 líneas)
-├── script.js               # Interactividad (744 líneas)
-├── send.php                # Backend formulario de contacto
+├── styles.css              # Estilos globales (1157 líneas)
+├── script.js               # Interactividad (796 líneas)
+├── send.php                # Backend formulario de contacto (JSON API)
 ├── tours.json              # Datos de tours, testimonios, blog
 ├── presentacion.md/.html   # Propuesta de desarrollo (KreatifLab)
 ├── prompt-diseno.md        # Especificación de diseño original
-├── base_de_datos.sql       # Schema completo MySQL
+├── cms_database.sql        # Schema completo MySQL
+├── .htaccess               # Security headers, HTTPS, CSP, caching
+├── robots.txt              # Crawl rules
+├── sitemap.xml             # SEO sitemap
 │
-├── sitio2/                 # Implementación PHP dinámica
-│   ├── config/
-│   │   ├── constants.php   # Constantes, helpers, session
-│   │   └── database.php    # Clase Database (PDO)
-│   ├── models/
-│   │   ├── Tour.php        # CRUD tours
-│   │   ├── Lead.php        # CRUD leads/contactos
-│   │   ├── Reserva.php     # CRUD reservas
-│   │   ├── User.php        # Autenticación admin
-│   │   └── Config.php      # Configuración dinámica
-│   ├── public/             # Front-end público PHP
-│   │   ├── index.php       # Home
-│   │   ├── tours.php       # Listado tours (con filtros)
-│   │   ├── tour.php        # Detalle tour (?slug=)
-│   │   ├── contacto.php    # Contacto
-│   │   ├── header.php      # Header global
-│   │   └── footer.php      # Footer
-│   └── admin/              # Panel de administración
-│       ├── login.php       # Login
-│       ├── dashboard.php   # Dashboard con stats
-│       ├── layout.php      # Layout admin (sidebar + topbar)
-│       ├── tours/          # CRUD tours (index, create, edit, delete)
-│       ├── leads/          # Gestión leads (index, view)
-│       ├── reservas/       # Gestión reservas (index, view)
-│       └── config/         # Configuración del sitio
+├── config/                 # Config CMS (PHP)
+│   ├── constants.php       # Constantes, helpers, session
+│   └── database.php        # Clase Database (PDO singleton)
+├── models/                 # Modelos del CMS (PHP)
+│   ├── Tour.php            # CRUD tours
+│   ├── Lead.php            # CRUD leads/contactos
+│   ├── Reserva.php         # CRUD reservas
+│   ├── User.php            # Autenticación admin
+│   ├── Config.php          # Configuración dinámica
+│   ├── Categoria.php       # CRUD categorías de blog
+│   ├── Post.php            # CRUD posts de blog
+│   ├── Galeria.php         # CRUD galería de imágenes
+│   └── Testimonio.php      # CRUD testimonios
+│
+├── admin/                  # Panel de administración (PHP)
+│   ├── login.php           # Login
+│   ├── logout.php          # Logout
+│   ├── dashboard.php       # Dashboard con stats
+│   ├── layout.php          # Layout admin (sidebar + topbar)
+│   ├── footer.php          # Footer admin
+│   ├── tours/              # CRUD tours (index, create, edit, delete)
+│   ├── leads/              # Gestión leads (index, view)
+│   ├── reservas/           # Gestión reservas (index, view)
+│   ├── posts/              # CRUD blog posts
+│   ├── galeria/            # CRUD galería
+│   ├── testimonios/        # CRUD testimonios
+│   └── config/             # Configuración del sitio
+│
+├── design-system/          # Design system documentation
+│   └── v-expedition/
+│       └── MASTER.md       # Paleta, tipografía, tokens
 │
 ├── css/                    # CSS legacy
 ├── js/                     # JS legacy (jQuery)
-└── .agents/                # Skills de opencode
+├── .agents/                # Skills de opencode
+└── .opencode/              # Config de plugin opencode
+    ├── package.json        # @opencode-ai/plugin 1.17.9
+    └── skills/
+        └── ui-ux-pro-max/  # Skill UI/UX personalizado
 ```
 
 ---
@@ -82,10 +95,15 @@ v-expedition/
 |-------|-------------|
 | `users` | Administradores (login con password_hash) |
 | `tours` | Paquetes turísticos (slug único, campo destacado) |
+| `categorias` | Categorías de blog |
+| `posts` | Artículos del blog (FK a categorias) |
+| `tags` / `posts_tags` | Etiquetas y relación muchos-a-muchos |
+| `testimonios` | Testimonios de clientes |
+| `galeria` | Imágenes de la galería |
 | `leads` | Contactos/leads (fuente, estado pipeline) |
 | `reservas` | Reservas (FK a leads y tours) |
-| `config` | Configuración clave-valor del sitio |
 | `mensajes_chat` | Chat en tiempo real |
+| `config` | Configuración clave-valor del sitio |
 
 **Credenciales DB (dev):**
 - Host: `vuxmysql13`
@@ -109,10 +127,10 @@ v-expedition/
 - Lazy loading nativo en `<img loading="lazy">`
 - Intersección de parallax y scroll reveal vía IntersectionObserver
 
-### PHP (sitio2)
-- `BASE_URL` en `constants.php` apunta a `https://www.kreatiflab.com/v-expedition`
+### PHP (CMS raíz)
+- `BASE_URL` en `config/constants.php` apunta a `https://www.kreatiflab.com/v-expedition`
 - Sesión iniciada en `constants.php` via `session_start()`
-- Helpers: `sanitize()`, `slugify()`, `formatCurrency()`, `isLoggedIn()`
+- Helpers: `sanitize()`, `slugify()`, `formatCurrency()`, `isLoggedIn()`, `isAdmin()`, `redirect()`
 - Models estáticos con `Database::query()` para SQL directo
 - `htmlspecialchars()` en toda salida de datos
 - Admin layout con sidebar fijo y topbar sticky
@@ -131,13 +149,13 @@ v-expedition/
 
 | Ruta | Archivo (estático) | Archivo (PHP) |
 |------|-------------------|---------------|
-| `/` | `index.html` | `sitio2/public/index.php` |
-| `/tours` | `tours.html` | `sitio2/public/tours.php` |
-| `/tour/:slug` | `tour.html?id=` | `sitio2/public/tour.php?slug=` |
+| `/` | `index.html` | — |
+| `/tours` | `tours.html` | — |
+| `/tour/:slug` | `tour.html?id=` | — |
 | `/galeria` | `galeria.html` | — |
 | `/blog` | `blog.html` | — |
-| `/contacto` | `contacto.html` | `sitio2/public/contacto.php` |
-| `/admin` | — | `sitio2/admin/login.php` |
+| `/contacto` | `contacto.html` | `send.php` (API JSON) |
+| `/admin` | — | `admin/login.php` |
 
 ---
 
@@ -147,7 +165,7 @@ No hay build system, package.json, ni task runner configurados. El sitio es comp
 
 Para servir localmente:
 - Estático: usar cualquier servidor HTTP (Live Server, Python http.server, etc.)
-- PHP: `php -S localhost:8000 -t sitio2/public`
+- PHP: `php -S localhost:8000` (para admin panel y send.php)
 
 No hay tests, linters ni typecheck configurados.
 
@@ -159,3 +177,7 @@ No hay tests, linters ni typecheck configurados.
 - `auto-benchmark-web` — propuestas y benchmark de sitios web
 - `frontend-design` — diseño UI de alta calidad
 - `seo` — optimización para buscadores
+- `ui-ux-pro-max` — diseño UI/UX con base de datos de búsqueda (`.opencode/skills/`)
+
+Skills provide specialized instructions and workflows for specific tasks.
+Use the skill tool to load a skill when a task matches its description.
