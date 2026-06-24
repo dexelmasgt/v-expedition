@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V-Expedition · Propuesta de Desarrollo Web — KreatifLab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+    --kl-primary: #1B4D3D;
+    --kl-primary-light: #2B7A5E;
+    --kl-accent: #D4A853;
+    --kl-accent-light: #E8C47A;
+    --kl-dark: #0D1117;
+    --kl-dark-bg: #0A0E14;
+    --kl-card-bg: #111820;
+    --kl-text: #E8EDF5;
+    --kl-text-muted: #7A8A9E;
+    --kl-border: rgba(212, 168, 83, 0.15);
+    --kl-nav-bg: rgba(10, 14, 20, 0.92);
+    --kl-success: #2ecc71;
+    --kl-danger: #e74c3c;
+}
+[data-theme="light"] {
+    --kl-dark: #E8EDF5;
+    --kl-dark-bg: #F5F0E8;
+    --kl-card-bg: #FFFFFF;
+    --kl-text: #1A1A2E;
+    --kl-text-muted: #6B7280;
+    --kl-border: rgba(27, 77, 61, 0.15);
+    --kl-nav-bg: rgba(245, 240, 232, 0.95);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--kl-dark-bg);
+    color: var(--kl-text);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+h1, h2, h3, h4, h5 { font-family: 'Playfair Display', serif; font-weight: 600; line-height: 1.3; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--kl-dark); }
+::-webkit-scrollbar-thumb { background: var(--kl-accent); border-radius: 4px; }
+
+/* Navigation */
+nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--kl-nav-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--kl-border);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.3s;
+}
+.nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-brand .logo-icon {
+    width: 34px; height: 34px;
+    background: linear-gradient(135deg, var(--kl-primary), var(--kl-accent));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: 12px; color: #fff;
+}
+.nav-brand span { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; color: var(--kl-text); }
+.nav-links { display: flex; gap: 1.5rem; align-items: center; }
+.nav-links a { color: var(--kl-text-muted); text-decoration: none; font-size: 13px; font-weight: 500; transition: color 0.3s; position: relative; }
+.nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; width: 0;
+    height: 2px; background: var(--kl-accent); transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--kl-accent); }
+.nav-links a:hover::after { width: 100%; }
+.nav-links .cta {
+    background: var(--kl-accent); color: var(--kl-dark); padding: 6px 18px; border-radius: 6px;
+    font-weight: 600; font-size: 13px; transition: all 0.3s;
+}
+.nav-links .cta::after { display: none; }
+.nav-links .cta:hover { background: var(--kl-accent-light); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(212, 168, 83, 0.3); }
+
+.nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+.nav-toggle span { width: 24px; height: 2px; background: var(--kl-text); border-radius: 2px; transition: 0.3s; }
+
+/* Cover */
+.cover {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+    padding: 6rem 2rem 3rem;
+    position: relative;
+    overflow: hidden;
+}
+.cover::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background:
+        radial-gradient(ellipse at 20% 50%, rgba(27, 77, 61, 0.5) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(212, 168, 83, 0.1) 0%, transparent 60%);
+}
+.cover-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(212, 168, 83, 0.1); border: 1px solid rgba(212, 168, 83, 0.2);
+    padding: 6px 18px; border-radius: 100px;
+    font-size: 12px; font-weight: 500; color: var(--kl-accent);
+    text-transform: uppercase; letter-spacing: 2px;
+    margin-bottom: 2rem;
+    position: relative;
+}
+.cover h1 {
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    margin-bottom: 0.5rem;
+    position: relative;
+}
+.cover h1 .highlight { color: var(--kl-accent); }
+.cover .subtitle {
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    color: var(--kl-text-muted);
+    max-width: 600px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    position: relative;
+}
+.cover-meta {
+    display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center;
+    position: relative;
+}
+.cover-meta-item { text-align: center; }
+.cover-meta-item .label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--kl-text-muted); }
+.cover-meta-item .value { font-size: 15px; font-weight: 600; color: var(--kl-text); margin-top: 2px; }
+.cover-divider {
+    width: 60px; height: 2px; background: var(--kl-accent);
+    margin: 2rem 0; border-radius: 2px; position: relative;
+}
+.cover .scroll-indicator {
+    position: absolute; bottom: 2rem;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--kl-text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 2px;
+}
+.cover .scroll-indicator i { animation: bounce 2s infinite; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+
+/* Parallax particles canvas */
+#particles-canvas {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+}
+
+/* Sections */
+section {
+    padding: 5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.section-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+.section-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 3px;
+    color: var(--kl-accent);
+    margin-bottom: 0.8rem;
+}
+.section-header h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    margin-bottom: 0.8rem;
+}
+.section-header p {
+    color: var(--kl-text-muted);
+    font-size: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Cards */
+.card {
+    background: var(--kl-card-bg);
+    border: 1px solid var(--kl-border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card:hover { border-color: rgba(212, 168, 83, 0.3); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+
+/* Benchmark */
+.benchmark-card .benchmark-title {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 1rem;
+}
+.benchmark-card .num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(212, 168, 83, 0.1); border: 1px solid rgba(212, 168, 83, 0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: var(--kl-accent); flex-shrink: 0;
+}
+.benchmark-card h3 { font-size: 1.1rem; }
+.benchmark-card .positioning { font-size: 13px; color: var(--kl-accent); margin-bottom: 1rem; font-weight: 500; }
+.benchmark-card ul { list-style: none; }
+.benchmark-card ul li { font-size: 14px; color: var(--kl-text-muted); margin-bottom: 6px; padding-left: 20px; position: relative; }
+.benchmark-card ul li::before { content: '→'; position: absolute; left: 0; color: var(--kl-accent); }
+
+/* Table */
+.table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--kl-border);
+}
+table {
+    width: 100%; border-collapse: collapse;
+    font-size: 14px;
+}
+thead { background: rgba(212, 168, 83, 0.08); }
+th { padding: 14px 16px; text-align: left; font-weight: 600; color: var(--kl-accent); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+td { padding: 14px 16px; border-top: 1px solid var(--kl-border); color: var(--kl-text-muted); }
+td:first-child { font-weight: 600; color: var(--kl-text); }
+tr:hover td { background: rgba(212, 168, 83, 0.03); }
+
+/* Value list */
+.value-list { list-style: none; }
+.value-list li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--kl-border);
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 15px;
+}
+.value-list li:last-child { border-bottom: none; }
+.value-list li i { color: var(--kl-accent); margin-top: 2px; font-size: 14px; }
+
+/* Architecture */
+.arch {
+    font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    color: var(--kl-text-muted);
+    padding: 0;
+}
+.arch .hl { color: var(--kl-accent); font-weight: 600; }
+.arch .sec { color: var(--kl-primary-light); font-weight: 600; }
+
+/* Stack */
+.stack-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 1rem 1.5rem;
+    background: var(--kl-card-bg);
+    border: 1px solid var(--kl-border);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+.stack-item:hover { border-color: rgba(212, 168, 83, 0.3); transform: translateY(-2px); }
+.stack-item .icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: rgba(212, 168, 83, 0.08);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 18px;
+}
+.stack-item .label { font-weight: 600; font-size: 14px; color: var(--kl-text); }
+.stack-item .desc { font-size: 13px; color: var(--kl-text-muted); }
+
+/* Next steps */
+.next-steps { list-style: none; }
+.next-steps li {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--kl-border);
+    font-size: 15px;
+}
+.next-steps li:last-child { border-bottom: none; }
+.next-steps li .checkbox {
+    width: 22px; height: 22px; border-radius: 6px;
+    border: 2px solid var(--kl-border); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; color: var(--kl-dark);
+}
+.next-steps li .checkbox.done { background: var(--kl-accent); border-color: var(--kl-accent); }
+
+/* Color palette */
+.palette { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.color-swatch {
+    width: 80px; text-align: center;
+}
+.color-swatch .swatch {
+    width: 80px; height: 80px; border-radius: 12px;
+    margin-bottom: 6px; border: 1px solid rgba(255,255,255,0.05);
+    transition: transform 0.3s;
+}
+.color-swatch:hover .swatch { transform: scale(1.1); }
+.color-swatch .code { font-size: 11px; font-family: monospace; color: var(--kl-text-muted); }
+.color-swatch .use { font-size: 10px; color: var(--kl-text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* Typography sample */
+.typo-sample { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.5rem; background: var(--kl-card-bg); border-radius: 12px; border: 1px solid var(--kl-border); }
+.typo-sample .pf { font-family: 'Playfair Display', serif; font-size: 2rem; }
+.typo-sample .inter { font-family: 'Inter', sans-serif; font-size: 1rem; color: var(--kl-text-muted); }
+
+/* Value prop */
+.value-prop-list { display: flex; flex-direction: column; gap: 0.8rem; }
+.value-prop {
+    display: flex; align-items: center; gap: 14px;
+    padding: 1rem 1.5rem;
+    background: var(--kl-card-bg);
+    border: 1px solid var(--kl-border);
+    border-radius: 10px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+.value-prop:hover { border-color: rgba(212, 168, 83, 0.3); transform: translateX(4px); }
+.value-prop .num {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--kl-accent); color: var(--kl-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px; flex-shrink: 0;
+}
+
+/* Packages table */
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+.package-card {
+    background: var(--kl-card-bg);
+    border: 1px solid var(--kl-border);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+.package-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--kl-primary), var(--kl-accent));
+    opacity: 0; transition: opacity 0.3s;
+}
+.package-card:hover::before { opacity: 1; }
+.package-card:hover { transform: translateY(-6px); border-color: rgba(212, 168, 83, 0.4); box-shadow: 0 16px 48px rgba(0,0,0,0.4); }
+.package-card.featured {
+    border-color: var(--kl-accent);
+    transform: scale(1.02);
+}
+.package-card.featured:hover { transform: scale(1.02) translateY(-6px); }
+.package-card .pkg-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--kl-accent);
+    margin-bottom: 0.5rem;
+}
+.package-card .pkg-price {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--kl-text);
+    margin: 0.5rem 0;
+}
+.package-card .pkg-price span { font-size: 1rem; color: var(--kl-text-muted); font-weight: 400; }
+.package-card .pkg-maint {
+    font-size: 13px;
+    color: var(--kl-text-muted);
+    margin-bottom: 1.5rem;
+}
+.package-card .pkg-badge {
+    display: inline-block;
+    background: rgba(212, 168, 83, 0.1);
+    color: var(--kl-accent);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+}
+.package-card ul { list-style: none; text-align: left; }
+.package-card ul li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--kl-border);
+    font-size: 13px;
+    color: var(--kl-text-muted);
+    display: flex; align-items: center; gap: 8px;
+}
+.package-card ul li:last-child { border-bottom: none; }
+.package-card ul li i { color: var(--kl-accent); font-size: 12px; }
+
+/* Footer */
+.proposal-footer {
+    text-align: center;
+    padding: 4rem 2rem;
+    border-top: 1px solid var(--kl-border);
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.proposal-footer .brand {
+    font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--kl-text);
+    margin-bottom: 0.5rem;
+}
+.proposal-footer .brand em { font-style: italic; color: var(--kl-accent); }
+.proposal-footer p { color: var(--kl-text-muted); font-size: 14px; }
+.proposal-footer .socials { display: flex; gap: 1rem; justify-content: center; margin-top: 1.5rem; }
+.proposal-footer .socials a {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--kl-card-bg); border: 1px solid var(--kl-border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--kl-text-muted); text-decoration: none; transition: 0.3s;
+}
+.proposal-footer .socials a:hover { border-color: var(--kl-accent); color: var(--kl-accent); transform: translateY(-3px); }
+
+.spacer { height: 1px; background: var(--kl-border); margin: 3rem 0; }
+
+/* Price note */
+.price-note {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 1rem 1.5rem;
+    background: rgba(212, 168, 83, 0.05);
+    border-left: 3px solid var(--kl-accent);
+    border-radius: 0 8px 8px 0;
+    max-width: 800px;
+    margin: 2rem auto 0;
+    font-size: 14px;
+    color: var(--kl-text-muted);
+}
+.price-note i { color: var(--kl-accent); margin-top: 2px; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0;
+        background: rgba(10, 14, 20, 0.98); flex-direction: column; padding: 1.5rem;
+        border-bottom: 1px solid var(--kl-border); gap: 1rem;
+    }
+    [data-theme="light"] .nav-links { background: rgba(245, 240, 232, 0.98); }
+    .nav-links.open { display: flex; }
+    .nav-toggle { display: flex; }
+    section { padding: 3rem 1.2rem; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .cover { padding: 5rem 1.2rem 2rem; }
+    .cover-meta { gap: 1.2rem; }
+    .packages-grid { grid-template-columns: 1fr; }
+    .package-card.featured { transform: none; }
+    .package-card.featured:hover { transform: translateY(-6px); }
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="https://kreatiflab.com" class="nav-brand" target="_blank">
+        <div class="logo-icon">KL</div>
+        <span>KreatifLab</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+        <a href="#resumen">Resumen</a>
+        <a href="#benchmark">Benchmark</a>
+        <a href="#arquitectura">Arquitectura</a>
+        <a href="#diseno">Diseño</a>
+        <a href="#stack">Stack</a>
+        <a href="#valor">Propuesta</a>
+        <a href="#paquetes">Paquetes</a>
+        <a href="#siguientes">Próximos</a>
+        <a href="https://kreatiflab.com" class="cta" target="_blank">kreatiflab.com</a>
+        <button id="themeToggle" aria-label="Cambiar tema" style="background: none; border: 1px solid var(--kl-border); color: var(--kl-accent); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: 0.3s;">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- Cover -->
+<section class="cover">
+    <canvas id="particles-canvas"></canvas>
+    <div class="cover-badge"><i class="fas fa-file-alt"></i> Propuesta de Desarrollo Web</div>
+    <h1>V<span class="highlight">Expedition</span></h1>
+    <p class="subtitle">Agencia de viajes especializada en tours por Petén y Guatemala. Desarrollo web desde cero con diseño premium y animaciones de alto impacto.</p>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+        <div class="cover-meta-item"><div class="label">Cliente</div><div class="value">V-Expedition</div></div>
+        <div class="cover-meta-item"><div class="label">Presentado por</div><div class="value">KreatifLab</div></div>
+        <div class="cover-meta-item"><div class="label">Contacto</div><div class="value"><a href="mailto:info@kreatiflab.com" style="color: var(--kl-accent); text-decoration: none;">info@kreatiflab.com</a></div></div>
+        <div class="cover-meta-item"><div class="label">Fecha</div><div class="value">Mayo 2026</div></div>
+        <div class="cover-meta-item"><div class="label">Proyecto</div><div class="value">Desarrollo desde cero</div></div>
+    </div>
+    <div class="scroll-indicator"><span>Desplázate</span> <i class="fas fa-chevron-down"></i></div>
+</section>
+
+<!-- Resumen Ejecutivo -->
+<section id="resumen">
+    <div class="section-header">
+        <div class="section-tag">Resumen Ejecutivo</div>
+        <h2>Nace una nueva aventura digital</h2>
+    </div>
+    <div class="card" style="max-width: 800px; margin: 0 auto;">
+        <p style="font-size: 1.05rem; color: var(--kl-text); margin-bottom: 1.2rem;">
+            Se realizó el desarrollo completo del sitio web de <strong>V-Expedition</strong>,
+            agencia de viajes especializada en tours por Petén y Guatemala. El proyecto se ejecutó
+            <strong>desde cero</strong> sobre el dominio <strong>www.v-expedition.com</strong>,
+            creando una presencia digital premium que compite con los líderes mundiales del turismo
+            de aventura y experiencias.
+        </p>
+        <p style="color: var(--kl-text-muted);">
+            El diseño se inspira en referentes internacionales como Abercrombie &amp; Kent, Black Tomato
+            y Exceptional Travel, aplicando las mejores prácticas de UI/UX, animación de alto impacto y performance.
+        </p>
+        <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--kl-border);">
+            <div><span style="color: var(--kl-accent); font-weight: 700;">URL:</span> <span style="color: var(--kl-text-muted);">www.v-expedition.com</span></div>
+            <div><span style="color: var(--kl-accent); font-weight: 700;">Tipo:</span> <span style="color: var(--kl-text-muted);">Agencia de viajes</span></div>
+            <div><span style="color: var(--kl-accent); font-weight: 700;">Enfoque:</span> <span style="color: var(--kl-text-muted);">Petén y Guatemala</span></div>
+            <div><span style="color: var(--kl-accent); font-weight: 700;">Estado:</span> <span style="color: var(--kl-text-muted);">Desde cero (sin sitio previo)</span></div>
+        </div>
+    </div>
+</section>
+
+<div class="spacer" style="max-width: 1100px; margin: 0 auto;"></div>
+
+<!-- Benchmarking -->
+<section id="benchmark">
+    <div class="section-header">
+        <div class="section-tag">Benchmarking</div>
+        <h2>Referencias de clase mundial</h2>
+        <p>Se analizaron 3 sitios web de agencias de viajes premium como inspiración para el desarrollo.</p>
+    </div>
+    <div class="grid-3" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="card benchmark-card">
+            <div class="benchmark-title">
+                <div class="num">1</div>
+                <h3>Abercrombie &amp; Kent</h3>
+            </div>
+            <div class="positioning">Pionera del turismo de lujo experiencial</div>
+            <ul>
+                <li>Hero cinematográfico con video + storytelling de marca</li>
+                <li>Paleta cálida que evoca aventura y sofisticación</li>
+                <li>Navegación jerárquica por destino y experiencia</li>
+                <li>Tipografía serif elegante para tradición y calidad</li>
+                <li>Filantropía integrada como propuesta de valor</li>
+            </ul>
+        </div>
+        <div class="card benchmark-card">
+            <div class="benchmark-title">
+                <div class="num">2</div>
+                <h3>Black Tomato</h3>
+            </div>
+            <div class="positioning">Vacaciones a medida ultra-personalizadas</div>
+            <ul>
+                <li>Navegación por "Who / What / Where" — enfoque en el viajero</li>
+                <li>Diseño audaz con paleta distintiva y estilo cinematográfico</li>
+                <li>Trip Finder interactivo para filtrar viajes</li>
+                <li>"Enquire Now" como CTA principal siempre visible</li>
+                <li>Microexperiencias con nombres creativos</li>
+            </ul>
+        </div>
+        <div class="card benchmark-card">
+            <div class="benchmark-title">
+                <div class="num">3</div>
+                <h3>Exceptional Travel</h3>
+            </div>
+            <div class="positioning">Viajes de lujo a medida — servicio personal</div>
+            <ul>
+                <li>Mapa mundial interactivo como navegación visual</li>
+                <li>Navegación por preguntas: "Where? / When? / What?"</li>
+                <li>Testimonios reales con nombres — pilar de confianza</li>
+                <li>Diseño limpio con generoso espacio negativo</li>
+                <li>Filosofía de 3 pilares: Servicio / Experiencia / Elección</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<div class="spacer" style="max-width: 1100px; margin: 0 auto;"></div>
+
+<!-- Arquitectura -->
+<section id="arquitectura">
+    <div class="section-header">
+        <div class="section-tag">Arquitectura</div>
+        <h2>Estructura del sitio</h2>
+        <p>10 secciones que conforman la experiencia completa del usuario.</p>
+    </div>
+    <div class="card" style="max-width: 900px; margin: 0 auto;">
+        <div class="arch">
+━━━ <span class="hl">HEADER</span> ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Logo V-Expedition  ·  [Inicio] [Tours] [Galería]
+  [Blog] [Contacto]  ·  CTA "Reservar"
+
+━━━ <span class="hl">HERO</span> ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Video full-screen de Petén (Tikal, selva)
+  Overlay gradiente verde + partículas animadas
+  "Descubre la magia de Petén" + CTA
+
+━━━ <span class="hl">TOURS DESTACADOS</span> ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Grid 3 columnas con efecto 3D hover
+  [Tikal Sunrise] [Yaxhá] [Lago Petén]
+
+━━━ <span class="hl">¿POR QUÉ V-EXPEDITION?</span> ━━━━━━━━━━━━━━━━━━━━━
+  3 pilares: Local · Seguro · Único
+
+━━━ <span class="hl">GALERÍA</span> ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Masonry de fotos + lightbox animado
+
+━━━ <span class="hl">TESTIMONIOS</span> ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Carrusel automático de clientes reales
+
+━━━ <span class="hl">BLOG / TIPS</span> ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  3 artículos recientes con fecha y categoría
+
+━━━ <span class="hl">CTA FINAL</span> ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  WhatsApp + Formulario + Redes sociales
+
+━━━ <span class="hl">CONTACTO</span> ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Formulario + Mapa Petén + WhatsApp directo
+
+━━━ <span class="hl">FOOTER</span> ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Logo · Enlaces · Redes · Copyright · KreatifLab
+        </div>
+    </div>
+</section>
+
+<div class="spacer" style="max-width: 1100px; margin: 0 auto;"></div>
+
+<!-- Decisiones de Diseño -->
+<section id="diseno">
+    <div class="section-header">
+        <div class="section-tag">Decisiones de Diseño</div>
+        <h2>Identidad visual premium aventurera</h2>
+    </div>
+
+    <h3 style="text-align: center; margin-bottom: 1.5rem; font-size: 1.3rem;">Paleta de Colores</h3>
+    <div class="palette" style="margin-bottom: 3rem;">
+        <div class="color-swatch">
+            <div class="swatch" style="background: #1B4D3D;"></div>
+            <div class="code">#1B4D3D</div>
+            <div class="use">Primary</div>
+        </div>
+        <div class="color-swatch">
+            <div class="swatch" style="background: #D4A853;"></div>
+            <div class="code">#D4A853</div>
+            <div class="use">Acento</div>
+        </div>
+        <div class="color-swatch">
+            <div class="swatch" style="background: #F5F0E8;"></div>
+            <div class="code">#F5F0E8</div>
+            <div class="use">Fondo claro</div>
+        </div>
+        <div class="color-swatch">
+            <div class="swatch" style="background: #0D1117;"></div>
+            <div class="code">#0D1117</div>
+            <div class="use">Fondo oscuro</div>
+        </div>
+        <div class="color-swatch">
+            <div class="swatch" style="background: #FAF7F2;"></div>
+            <div class="code">#FAF7F2</div>
+            <div class="use">Texto</div>
+        </div>
+    </div>
+
+    <p style="text-align: center; color: var(--kl-text-muted); max-width: 600px; margin: 0 auto 3rem; font-size: 14px;">
+        <strong style="color: var(--kl-accent);">Por qué:</strong> El verde evoca la selva y la naturaleza de Petén.
+        El dorado representa el sol del amanecer en Tikal y la herencia maya.
+        El fondo oscuro transmite sofisticación aventurera.
+    </p>
+
+    <div class="grid-2" style="margin-top: 2rem;">
+        <div>
+            <h3 style="font-size: 1.2rem; margin-bottom: 1rem;">Tipografía</h3>
+            <div class="typo-sample">
+                <div class="pf">Playfair Display</div>
+                <div style="font-size: 13px; color: var(--kl-accent); font-weight: 500;">Títulos, hero, nombres — Serif elegante</div>
+                <div class="inter" style="margin-top: 0.5rem;">Inter — Cuerpo, navegación, formularios</div>
+                <div style="font-size: 13px; color: var(--kl-accent); font-weight: 500;">Sans-serif legible para lectura en pantalla</div>
+            </div>
+        </div>
+        <div>
+            <h3 style="font-size: 1.2rem; margin-bottom: 1rem;">UX Highlights</h3>
+            <ul class="value-list">
+                <li><i class="fas fa-check-circle"></i> Scroll reveal con parallax en cada sección</li>
+                <li><i class="fas fa-check-circle"></i> Hero con video + partículas animadas de fondo</li>
+                <li><i class="fas fa-check-circle"></i> Efecto 3D hover en tarjetas de tours</li>
+                <li><i class="fas fa-check-circle"></i> Navegación glassmorphism con blur progresivo</li>
+                <li><i class="fas fa-check-circle"></i> Lightbox en galería con zoom animado</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<div class="spacer" style="max-width: 1100px; margin: 0 auto;"></div>
+
+<!-- Stack Técnico -->
+<section id="stack">
+    <div class="section-header">
+        <div class="section-tag">Stack Técnico</div>
+        <h2>Tecnología ligera y potente</h2>
+        <p>Sin frameworks ni CMS. Carga rápida, cero dependencias pesadas.</p>
+    </div>
+    <div class="grid-3">
+        <div class="stack-item">
+            <div class="icon" style="color: #e44d26;"><i class="fab fa-html5"></i></div>
+            <div><div class="label">HTML5 Semántico + ARIA</div><div class="desc">Estructura accesible del sitio</div></div>
+        </div>
+        <div class="stack-item">
+            <div class="icon" style="color: #264de4;"><i class="fab fa-css3-alt"></i></div>
+            <div><div class="label">CSS3 + Custom Properties</div><div class="desc">Estilos, theming, animaciones</div></div>
+        </div>
+        <div class="stack-item">
+            <div class="icon" style="color: #f7df1e;"><i class="fab fa-js"></i></div>
+            <div><div class="label">Vanilla JavaScript (ES6+)</div><div class="desc">Sin dependencias ni librerías</div></div>
+        </div>
+        <div class="stack-item">
+            <div class="icon" style="color: #777bb3;"><i class="fab fa-php"></i></div>
+            <div><div class="label">PHP (send.php)</div><div class="desc">Backend formulario de contacto</div></div>
+        </div>
+        <div class="stack-item">
+            <div class="icon" style="color: #4285f4;"><i class="fab fa-google"></i></div>
+            <div><div class="label">Google Maps Embed API</div><div class="desc">Mapa interactivo de Petén</div></div>
+        </div>
+        <div class="stack-item">
+            <div class="icon" style="color: #25D366;"><i class="fab fa-whatsapp"></i></div>
+            <div><div class="label">WhatsApp API</div><div class="desc">Botón de contacto directo</div></div>
+        </div>
+        <div class="stack-item">
+            <div class="icon" style="color: #528dd7;"><i class="fab fa-font-awesome"></i></div>
+            <div><div class="label">Font Awesome 6</div><div class="desc">Iconografía profesional</div></div>
+        </div>
+        <div class="stack-item">
+            <div class="icon" style="color: #4285f4;"><i class="fas fa-chart-line"></i></div>
+            <div><div class="label">Intersection Observer API</div><div class="desc">Animaciones performantes</div></div>
+        </div>
+        <div class="stack-item">
+            <div class="icon" style="color: #eb6847;"><i class="fas fa-mobile-alt"></i></div>
+            <div><div class="label">CSS Grid + Flexbox</div><div class="desc">Layout responsive</div></div>
+        </div>
+    </div>
+    <p style="text-align: center; margin-top: 2rem; color: var(--kl-text-muted); font-size: 14px;">
+        <i class="fas fa-info-circle" style="color: var(--kl-accent);"></i>
+        Sin frameworks innecesarios. Sitio 100% estático, ultra-rápido, optimizado para SEO.
+    </p>
+</section>
+
+<div class="spacer" style="max-width: 1100px; margin: 0 auto;"></div>
+
+<!-- Valor -->
+<section id="valor">
+    <div class="section-header">
+        <div class="section-tag">Propuesta de Valor</div>
+        <h2>Lo que este desarrollo logra</h2>
+    </div>
+    <div class="value-prop-list" style="max-width: 700px; margin: 0 auto;">
+        <div class="value-prop"><div class="num">1</div> <strong>Expertos locales auténticos</strong> — Guías de la región que conocen cada rincón de Petén, no guías genéricos</div>
+        <div class="value-prop"><div class="num">2</div> <strong>Experiencias exclusivas</strong> — Amanecer en Tikal sin multitudes, sitios poco conocidos, tours personalizados</div>
+        <div class="value-prop"><div class="num">3</div> <strong>Conecta con la cultura maya viva</strong> — Comunidades, gastronomía, artesanía, ceremonias</div>
+        <div class="value-prop"><div class="num">4</div> <strong>Viaje sin preocupaciones</strong> — Transporte, hospedaje, comidas, guías, permisos — todo incluido</div>
+        <div class="value-prop"><div class="num">5</div> <strong>Turismo responsable</strong> — Compromiso con la conservación de la selva y comunidades del Petén</div>
+        <div class="value-prop"><div class="num">6</div> <strong>Atención 100% personalizada</strong> — Un solo contacto humano real de principio a fin</div>
+    </div>
+</section>
+
+<div class="spacer" style="max-width: 1100px; margin: 0 auto;"></div>
+
+<!-- Paquetes -->
+<section id="paquetes">
+    <div class="section-header">
+        <div class="section-tag">Inversión</div>
+        <h2>Paquetes disponibles</h2>
+        <p>3 opciones según la complejidad y necesidades del proyecto.</p>
+    </div>
+    <div class="packages-grid">
+        <div class="package-card">
+            <div class="pkg-badge">Básico</div>
+            <div class="pkg-name">Esencial</div>
+            <div class="pkg-price">Q.4,500</div>
+            <div class="pkg-maint">Mantenimiento anual: Q.800</div>
+            <ul>
+                <li><i class="fas fa-check"></i> Tema responsive estándar</li>
+                <li><i class="fas fa-check"></i> 1 página (landing completo)</li>
+                <li><i class="fas fa-check"></i> Scroll reveal básico</li>
+                <li><i class="fas fa-check"></i> Formulario de contacto funcional</li>
+                <li><i class="fas fa-check"></i> Contenido hardcodeado</li>
+                <li><i class="fas fa-check"></i> Redes sociales + mapa</li>
+            </ul>
+        </div>
+        <div class="package-card featured">
+            <div class="pkg-badge" style="background: var(--kl-accent); color: var(--kl-dark); font-weight: 700;">Recomendado</div>
+            <div class="pkg-name">Premium</div>
+            <div class="pkg-price">Q.9,000</div>
+            <div class="pkg-maint">Mantenimiento anual: Q.1,600</div>
+            <ul>
+                <li><i class="fas fa-check"></i> Diseño premium con animaciones avanzadas</li>
+                <li><i class="fas fa-check"></i> 3–5 páginas completas</li>
+                <li><i class="fas fa-check"></i> Parallax, hover 3D, lightbox, partículas</li>
+                <li><i class="fas fa-check"></i> Sliders, galería masonry, filtros</li>
+                <li><i class="fas fa-check"></i> Secciones dinámicas vía JSON</li>
+                <li><i class="fas fa-check"></i> GA4 + WhatsApp directo + newsletter</li>
+            </ul>
+        </div>
+        <div class="package-card">
+            <div class="pkg-badge">Full</div>
+            <div class="pkg-name">Élite</div>
+            <div class="pkg-price">Q.16,000</div>
+            <div class="pkg-maint">Mantenimiento anual: Q.2,400</div>
+            <ul>
+                <li><i class="fas fa-check"></i> Diseño UI/UX a medida + identidad visual completa</li>
+                <li><i class="fas fa-check"></i> 5+ páginas + panel admin</li>
+                <li><i class="fas fa-check"></i> Animaciones totales + cursor personalizado</li>
+                <li><i class="fas fa-check"></i> Dashboard admin con CRUD + buscador</li>
+                <li><i class="fas fa-check"></i> CMS completo (admin web)</li>
+                <li><i class="fas fa-check"></i> CRM + pasarela de pagos + automatizaciones</li>
+            </ul>
+        </div>
+    </div>
+    <div class="price-note">
+        <i class="fas fa-info-circle"></i>
+        <span>El mantenimiento anual cubre cambios menores en el contenido del sitio (texto, imágenes, actualizaciones de tours, etc.). Precios en Quetzales (Q.) para Guatemala.</span>
+    </div>
+</section>
+
+<div class="spacer" style="max-width: 1100px; margin: 0 auto;"></div>
+
+<!-- Próximos Pasos -->
+<section id="siguientes">
+    <div class="section-header">
+        <div class="section-tag">Próximos Pasos</div>
+        <h2>Hoja de ruta post-lanzamiento</h2>
+        <p>Pasos recomendados para la evolución del proyecto.</p>
+    </div>
+    <div class="card" style="max-width: 700px; margin: 0 auto;">
+        <ul class="next-steps">
+            <li>
+                <div class="checkbox"></div>
+                Configurar dominio www.v-expedition.com con hosting
+            </li>
+            <li>
+                <div class="checkbox"></div>
+                Instalar Google Analytics 4 y Google Search Console
+            </li>
+            <li>
+                <div class="checkbox"></div>
+                Crear perfiles de redes sociales (IG, FB, TikTok)
+            </li>
+            <li>
+                <div class="checkbox"></div>
+                Producir contenido fotográfico y video profesional de los tours
+            </li>
+            <li>
+                <div class="checkbox"></div>
+                Publicar artículos de blog semanales (tips, guías, cultura maya)
+            </li>
+            <li>
+                <div class="checkbox"></div>
+                Capturar testimonios de clientes reales post-tour
+            </li>
+            <li>
+                <div class="checkbox"></div>
+                Implementar SEO on-page + keywords locales
+            </li>
+            <li>
+                <div class="checkbox"></div>
+                Monitorear rendimiento con informes mensuales de analytics
+            </li>
+        </ul>
+    </div>
+</section>
+
+<!-- Footer -->
+<div class="proposal-footer">
+    <div class="brand">Kreatif<span style="color: var(--kl-accent);">Lab</span></div>
+    <p style="max-width: 400px; margin: 0.5rem auto 1rem;">Transformamos ideas en soluciones digitales innovadoras.</p>
+    <p style="font-size: 12px; color: var(--kl-text-muted); margin-bottom: 0.5rem;">Guatemala · Desarrollo Web · Apps Móviles · Transformación Digital</p>
+    <p style="font-size: 13px; color: var(--kl-text-muted);">
+        <i class="fas fa-globe" style="color: var(--kl-accent);"></i>
+        <a href="https://kreatiflab.com" style="color: var(--kl-accent); text-decoration: none;">kreatiflab.com</a>
+        &nbsp;·&nbsp;
+        <i class="fas fa-envelope" style="color: var(--kl-accent);"></i>
+        <a href="mailto:info@kreatiflab.com" style="color: var(--kl-accent); text-decoration: none;">info@kreatiflab.com</a>
+    </p>
+    <div class="socials">
+        <a href="https://facebook.com/kreatiflab" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://instagram.com/kreatiflab" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://kreatiflab.com" aria-label="Web"><i class="fas fa-globe"></i></a>
+    </div>
+    <p style="margin-top: 2rem; font-size: 12px; color: var(--kl-text-muted);">
+        <em>Documento preparado por KreatifLab para V-Expedition · Mayo 2026</em>
+    </p>
+</div>
+
+<script>
+// Particles effect for cover
+(function() {
+    const canvas = document.getElementById('particles-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let w, h;
+
+    function resize() {
+        w = canvas.width = canvas.parentElement.offsetWidth;
+        h = canvas.height = canvas.parentElement.offsetHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    class Particle {
+        constructor() { this.reset(); }
+        reset() {
+            this.x = Math.random() * w;
+            this.y = Math.random() * h;
+            this.size = Math.random() * 2 + 0.5;
+            this.speedX = (Math.random() - 0.5) * 0.3;
+            this.speedY = (Math.random() - 0.5) * 0.3;
+            this.opacity = Math.random() * 0.5 + 0.1;
+        }
+        update() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+            if (this.x < 0 || this.x > w || this.y < 0 || this.y > h) this.reset();
+        }
+        draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(212, 168, 83, ${this.opacity})`;
+            ctx.fill();
+        }
+    }
+
+    const count = Math.min(80, Math.floor((w * h) / 8000));
+    for (let i = 0; i < count; i++) particles.push(new Particle());
+
+    function animate() {
+        ctx.clearRect(0, 0, w, h);
+        particles.forEach(p => { p.update(); p.draw(); });
+        // Draw connections
+        for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+                const dx = particles[i].x - particles[j].x;
+                const dy = particles[i].y - particles[j].y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 120) {
+                    ctx.beginPath();
+                    ctx.moveTo(particles[i].x, particles[i].y);
+                    ctx.lineTo(particles[j].x, particles[j].y);
+                    ctx.strokeStyle = `rgba(212, 168, 83, ${0.06 * (1 - dist / 120)})`;
+                    ctx.stroke();
+                }
+            }
+        }
+        requestAnimationFrame(animate);
+    }
+    animate();
+})();
+
+// Navigation toggle
+document.getElementById('navToggle')?.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+        e.preventDefault();
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) t.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('navLinks')?.classList.remove('open');
+    });
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.card, .stack-item, .value-prop, .benchmark-card, .package-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(40px)';
+    el.style.transition = 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
+    observer.observe(el);
+});
+
+// Staggered animation for value props
+document.querySelectorAll('.value-prop-list .value-prop').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.1}s`;
+});
+
+// Theme toggle
+const themeToggle = document.getElementById('themeToggle');
+if (themeToggle) {
+    const icon = themeToggle.querySelector('i');
+    const saved = localStorage.getItem('kl-theme');
+    if (saved === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        icon.className = 'fas fa-sun';
+    }
+    themeToggle.addEventListener('click', () => {
+        const html = document.documentElement;
+        const isLight = html.getAttribute('data-theme') === 'light';
+        if (isLight) {
+            html.removeAttribute('data-theme');
+            icon.className = 'fas fa-moon';
+            localStorage.setItem('kl-theme', 'dark');
+        } else {
+            html.setAttribute('data-theme', 'light');
+            icon.className = 'fas fa-sun';
+            localStorage.setItem('kl-theme', 'light');
+        }
+    });
+}
+</script>
+
+</body>
+</html>

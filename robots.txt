@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin/
+Disallow: /config/
+Disallow: /models/
+Disallow: /sitio2/admin/
+Disallow: /sitio2/config/
+Disallow: /sitio2/models/
+Disallow: /images/
+
+Sitemap: https://www.v-expedition.com/sitemap.xml

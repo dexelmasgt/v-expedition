@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto — V-Expedition</title>
+<meta name="description" content="Contáctanos para reservar tu tour en Petén. WhatsApp, formulario, email y mapa interactivo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<meta name="robots" content="index, follow">
+<meta property="og:locale" content="es_GT">
+<meta property="og:site_name" content="V-Expedition">
+<meta property="og:title" content="Contacto | V-Expedition | Tours en Petén, Guatemala">
+<meta property="og:description" content="Contáctanos para reservar tu tour en Petén. WhatsApp, formulario, email y mapa interactivo. Respuesta en 24 horas.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.v-expedition.com/contacto.html">
+<meta property="og:image" content="https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=1200&q=80">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="800">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contacto | V-Expedition">
+<meta name="twitter:description" content="Reserva tu tour en Petén. WhatsApp, formulario y email. Respuesta en 24h.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=1200&q=80">
+<link rel="canonical" href="https://www.v-expedition.com/contacto.html">
+<link rel="alternate" href="https://www.v-expedition.com/contacto.html" hreflang="x-default">
+<link rel="alternate" href="https://www.v-expedition.com/contacto.html" hreflang="es">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "V-Expedition",
+    "url": "https://www.v-expedition.com",
+    "logo": "https://www.v-expedition.com/images/logo%20v-expedition.png",
+    "telephone": "+502-XXXX-XXXX",
+    "email": "info@v-expedition.com",
+    "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+502-XXXX-XXXX",
+        "contactType": "customer service",
+        "availableLanguage": ["Spanish", "English"]
+    },
+    "openingHoursSpecification": [
+        {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "08:00",
+            "closes": "18:00"
+        }
+    ]
+}
+</script>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="Navegación principal">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
+        <a href="index.html" class="brand">
+            <img src="images/logo%20v-expedition.png" alt="V-Expedition" class="logo-img" height="36">
+            <span>V-Expedition</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menú">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Inicio</a>
+            <a href="tours.html">Tours</a>
+            <a href="galeria.html">Galería</a>
+            <a href="blog.html">Blog</a>
+            <a href="contacto.html" class="active">Contacto</a>
+            <a href="https://wa.me/502XXXXXXXX?text=Hola!%20Quiero%20informaci%C3%B3n%20sobre%20tours" target="_blank" class="cta-btn"><i class="fab fa-whatsapp"></i> Reservar</a>
+            <button id="themeToggle" class="theme-btn" aria-label="Cambiar tema">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<section class="page-header parallax-section" data-parallax-section-speed="0.08">
+    <div class="container">
+        <div class="breadcrumb"><a href="index.html">Inicio</a> <span>/ Contacto</span></div>
+        <h1>Contáctanos</h1>
+        <p>Estamos listos para planear tu próxima aventura en Petén.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="contact-grid">
+            <div>
+                <form id="contactForm" novalidate>
+                    <div class="form-group">
+                        <label for="name">Nombre completo *</label>
+                        <input type="text" id="name" name="name" placeholder="Tu nombre" required>
+                        <div class="error">Este campo es obligatorio</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo electrónico *</label>
+                        <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                        <div class="error">Ingresa un email válido</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Teléfono</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+502 1234 5678">
+                    </div>
+                    <div class="form-group">
+                        <label for="tour">Tour de interés</label>
+                        <select id="tour" name="tour">
+                            <option value="">Selecciona un tour</option>
+                            <option value="Tikal Sunrise">Tikal Sunrise</option>
+                            <option value="Yaxhá Atardecer">Yaxhá Atardecer</option>
+                            <option value="Lago Petén Itzá">Lago Petén Itzá</option>
+                            <option value="El Mirador">El Mirador — La Cuna Maya</option>
+                            <option value="Cultura Maya Viva">Cultura Maya Viva</option>
+                            <option value="Otro">Otro / No sé aún</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensaje *</label>
+                        <textarea id="message" name="message" placeholder="Cuéntanos sobre tu viaje ideal..." required></textarea>
+                        <div class="error">Este campo es obligatorio</div>
+                    </div>
+                    <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Enviar mensaje</button>
+                </form>
+            </div>
+            <div class="contact-info">
+                <div class="info-item reveal">
+                    <div class="icon"><i class="fab fa-whatsapp"></i></div>
+                    <div class="text">
+                        <strong>WhatsApp</strong>
+                        <a href="https://wa.me/502XXXXXXXX" target="_blank" style="color:var(--ve-accent);">+502 XXXX XXXX</a>
+                        <br><span style="font-size:13px;color:var(--ve-text-muted);">Respuesta inmediata</span>
+                    </div>
+                </div>
+                <div class="info-item reveal">
+                    <div class="icon"><i class="fas fa-envelope"></i></div>
+                    <div class="text">
+                        <strong>Email</strong>
+                        <a href="mailto:info@v-expedition.com" style="color:var(--ve-accent);">info@v-expedition.com</a>
+                        <br><span style="font-size:13px;color:var(--ve-text-muted);">Respuesta en 24h</span>
+                    </div>
+                </div>
+                <div class="info-item reveal">
+                    <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="text">
+                        <strong>Ubicación</strong>
+                        Flores, Petén, Guatemala
+                        <br><span style="font-size:13px;color:var(--ve-text-muted);">Corazón del Mundo Maya</span>
+                    </div>
+                </div>
+                <div class="info-item reveal">
+                    <div class="icon"><i class="fas fa-clock"></i></div>
+                    <div class="text">
+                        <strong>Horario</strong>
+                        Lun - Sáb: 8:00 AM - 6:00 PM
+                        <br><span style="font-size:13px;color:var(--ve-text-muted);">Dom: Solo emergencias</span>
+                    </div>
+                </div>
+                <div class="info-item reveal" style="border-color:var(--ve-accent);">
+                    <div class="icon" style="background:var(--ve-accent);color:var(--ve-dark);"><i class="fas fa-star"></i></div>
+                    <div class="text">
+                        <strong>¿Listo para tu aventura?</strong>
+                        <span style="font-size:14px;color:var(--ve-text);">Escríbenos hoy y recibe un <strong style="color:var(--ve-accent);">5% de descuento</strong> en tu primer tour.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="map-container reveal">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15416.37845658012!2d-89.897638!3d16.922417!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f6e6c0e0b0b0b0b%3A0x0!2sFlores%2C%20Pet%C3%A9n%2C%20Guatemala!5e0!3m2!1ses!2s!4v1"
+                title="Mapa de Flores, Petén"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<footer class="footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="images/logo%20v-expedition.png" alt="V-Expedition" class="footer-logo-img" height="40">
+                <h3>V-Expedition</h3>
+                <p>Agencia de viajes especializada en tours por Petén y Guatemala. Experiencias auténticas con guías locales expertos.</p>
+                <div class="footer-social">
+                    <a href="https://facebook.com" aria-label="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://instagram.com" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/502XXXXXXXX" aria-label="WhatsApp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Enlaces</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="tours.html">Tours</a></li>
+                    <li><a href="galeria.html">Galería</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Tours</h4>
+                <ul>
+                    <li><a href="tour.html?id=tikal-sunrise">Tikal Sunrise</a></li>
+                    <li><a href="tour.html?id=yaxha-atardecer">Yaxhá Atardecer</a></li>
+                    <li><a href="tour.html?id=lago-peten">Lago Petén Itzá</a></li>
+                    <li><a href="tour.html?id=el-mirador">El Mirador</a></li>
+                    <li><a href="tour.html?id=cultura-viva">Cultura Maya Viva</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <ul>
+                    <li><a href="https://wa.me/502XXXXXXXX" target="_blank">WhatsApp</a></li>
+                    <li><a href="mailto:info@v-expedition.com">info@v-expedition.com</a></li>
+                    <li><a href="contacto.html">Formulario</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 V-Expedition. Todos los derechos reservados.</span>
+            <span>Desarrollado por <a href="https://kreatiflab.com" target="_blank">KreatifLab</a></span>
+        </div>
+    </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Visor de imágenes">
+    <button class="lb-close" aria-label="Cerrar">&times;</button>
+    <button class="lb-prev" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
+    <img src="" alt="Imagen ampliada de la galería">
+    <button class="lb-next" aria-label="Siguiente"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

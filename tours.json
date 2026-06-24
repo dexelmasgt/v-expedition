@@ -1,0 +1,167 @@
+{
+  "tours": [
+    {
+      "id": "tikal-sunrise",
+      "title": "Tikal Sunrise",
+      "slug": "tikal-sunrise",
+      "duration": "1 día",
+      "price": 750,
+      "difficulty": "Moderada",
+      "location": "Tikal, Petén",
+      "image": "https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=800&q=80",
+      "description": "Vive la experiencia única de amanecer en Tikal. Observa la selva despertar desde lo alto del Templo IV mientras los monos aulladores anuncian el nuevo día.",
+      "fullDescription": "Este tour comienza muy temprano (4:00 AM) para llegar a Tikal antes del amanecer. Caminaremos por la selva en penumbras hasta el Templo IV, donde presenciaremos uno de los amaneceres más espectaculares del mundo. Después del amanecer, exploraremos la Gran Plaza, el Templo del Gran Jaguar, la Acrópolis Norte y el Templo de las Máscaras.",
+      "itinerary": [
+        { "day": "Único día", "activities": ["4:00 AM — Salida desde Flores", "5:00 AM — Entrada a Tikal", "5:30 AM — Ascenso al Templo IV para el amanecer", "7:00 AM — Desayuno en la selva", "8:00 AM — Recorrido por la Gran Plaza y acrópolis", "11:00 AM — Visita al Templo V y Mundo Perdido", "1:00 PM — Regreso a Flores"] }
+      ],
+      "includes": ["Transporte ida y vuelta", "Guía bilingüe certificado", "Entrada al parque Tikal", "Desayuno en la selva", "Agua y snacks"],
+      "excludes": ["Gastos personales", "Propinas", "Seguro de viaje"],
+      "gallery": [
+        "https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=600&q=80",
+        "https://images.unsplash.com/photo-1567496898669-ee935f5f647a?w=600&q=80",
+        "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80",
+        "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&q=80"
+      ]
+    },
+    {
+      "id": "yaxha-atardecer",
+      "title": "Yaxhá Atardecer",
+      "slug": "yaxha-atardecer",
+      "duration": "1 día",
+      "price": 650,
+      "difficulty": "Fácil",
+      "location": "Yaxhá, Petén",
+      "image": "https://images.unsplash.com/photo-1567496898669-ee935f5f647a?w=800&q=80",
+      "description": "Explora la tercera ciudad maya más grande de Guatemala y disfruta de un atardecer inolvidable frente a la laguna Yaxhá.",
+      "fullDescription": "Yaxhá, ubicada entre las lagunas Yaxhá y Sacnab, fue una de las ciudades mayas más importantes del período clásico. Recorreremos sus plazas, juegos de pelota y acrópolis, culminando con una vista panorámica espectacular al atardecer.",
+      "itinerary": [
+        { "day": "Único día", "activities": ["8:00 AM — Salida desde Flores", "9:30 AM — Llegada a Yaxhá", "9:45 AM — Recorrido por el sitio arqueológico", "12:00 PM — Almuerzo frente a la laguna", "2:00 PM — Visita a la Acrópolis y observatorio", "4:30 PM — Atardecer en Yaxhá", "6:00 PM — Regreso a Flores"] }
+      ],
+      "includes": ["Transporte", "Guía especializado", "Entrada al parque", "Almuerzo", "Agua"],
+      "excludes": ["Gastos personales", "Propinas", "Seguro"],
+      "gallery": [
+        "https://images.unsplash.com/photo-1567496898669-ee935f5f647a?w=600&q=80",
+        "https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=600&q=80",
+        "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80"
+      ]
+    },
+    {
+      "id": "lago-peten",
+      "title": "Lago Petén Itzá",
+      "slug": "lago-peten",
+      "duration": "Medio día",
+      "price": 350,
+      "difficulty": "Fácil",
+      "location": "Flores, Petén",
+      "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80",
+      "description": "Navega por las aguas del hermoso Lago Petén Itzá, visita la isla de Flores y disfruta de un día de relax y naturaleza.",
+      "fullDescription": "Un tour perfecto para quienes buscan combinar cultura y naturaleza. Navegaremos por el lago Petén Itzá, visitaremos la pintoresca isla de Flores, la ermita del Cerro San Gil, y disfrutaremos de actividades acuáticas opcionales.",
+      "itinerary": [
+        { "day": "Único día", "activities": ["9:00 AM — Encuentro en Flores", "9:30 AM — Navegación por el lago", "10:30 AM — Visita a la Isla de Flores", "12:00 PM — Almuerzo frente al lago", "2:00 PM — Kayak o nado opcional", "4:00 PM — Regreso"] }
+      ],
+      "includes": ["Paseo en lancha", "Guía", "Almuerzo", "Agua"],
+      "excludes": ["Gastos personales", "Propinas", "Seguro", "Actividades acuáticas (kayak opcional)"],
+      "gallery": [
+        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80",
+        "https://images.unsplash.com/photo-1513415756790-2ac1db1297d0?w=600&q=80"
+      ]
+    },
+    {
+      "id": "el-mirador",
+      "title": "El Mirador — La Cuna Maya",
+      "slug": "el-mirador",
+      "duration": "5 días / 4 noches",
+      "price": 3500,
+      "difficulty": "Exigente",
+      "location": "Cuenca del Mirador, Petén",
+      "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&q=80",
+      "description": "La aventura definitiva: camina hasta la pirámide más grande del mundo maya, escondida en lo profundo de la selva petenera.",
+      "fullDescription": "Una expedición de 5 días a través de la selva para llegar a El Mirador, hogar de la pirámide La Danta (72m de altura). Este tour es para aventureros que buscan una experiencia remota y auténtica, lejos de todo turismo masivo.",
+      "itinerary": [
+        { "day": "Día 1", "activities": ["Salida desde Flores", "Traslado a Carmelita", "Inicio de caminata (6 horas)", "Campamento en el camino"] },
+        { "day": "Día 2", "activities": ["Caminata hacia El Mirador (8 horas)", "Llegada al campamento base", "Exploración inicial"] },
+        { "day": "Día 3", "activities": ["Visita a La Danta al amanecer", "Recorrido por el sitio", "Exploración de estructuras cercanas"] },
+        { "day": "Día 4", "activities": ["Retorno hacia Carmelita", "Última noche en la selva"] },
+        { "day": "Día 5", "activities": ["Llegada a Carmelita", "Traslado de regreso a Flores"] }
+      ],
+      "includes": ["Guía especializado", "Equipo de campamento", "Alimentación completa", "Entradas a parques", "Transporte"],
+      "excludes": ["Seguro de viaje obligatorio", "Propinas", "Bolsas de dormir (opcional alquiler)"],
+      "gallery": [
+        "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80",
+        "https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=600&q=80",
+        "https://images.unsplash.com/photo-1567496898669-ee935f5f647a?w=600&q=80"
+      ]
+    },
+    {
+      "id": "cultura-viva",
+      "title": "Cultura Maya Viva",
+      "slug": "cultura-viva",
+      "duration": "2 días / 1 noche",
+      "price": 1200,
+      "difficulty": "Fácil",
+      "location": "Comunidades mayas, Petén",
+      "image": "https://images.unsplash.com/photo-1513415756790-2ac1db1297d0?w=800&q=80",
+      "description": "Sumérgete en la cultura maya contemporánea. Visita comunidades, aprende tradiciones ancestrales y comparte con familias locales.",
+      "fullDescription": "Este tour te conecta con la herencia viva maya. Visitarás comunidades locales donde aprenderás sobre tejidos tradicionales, cocina ancestral, ceremonias mayas y la cosmovisión que aún perdura en Petén.",
+      "itinerary": [
+        { "day": "Día 1", "activities": ["Salida desde Flores", "Llegada a comunidad maya", "Taller de tejido tradicional", "Almuerzo con familia local", "Ceremonia maya opcional", "Cena y pernocta en la comunidad"] },
+        { "day": "Día 2", "activities": ["Desayuno tradicional", "Taller de cocina maya", "Paseo por milpa y senderos", "Almuerzo de despedida", "Regreso a Flores"] }
+      ],
+      "includes": ["Transporte", "Hospedaje en comunidad", "Alimentación completa", "Talleres y actividades", "Guía local"],
+      "excludes": ["Gastos personales", "Propinas", "Seguro"],
+      "gallery": [
+        "https://images.unsplash.com/photo-1513415756790-2ac1db1297d0?w=600&q=80",
+        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80"
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "María Fernanda López",
+      "country": "Guatemala",
+      "text": "Una experiencia inolvidable. Ver el amanecer en Tikal con V-Expedition fue mágico. El guía conocía cada detalle de la selva y la historia maya.",
+      "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80"
+    },
+    {
+      "name": "Carlos Mendoza",
+      "country": "México",
+      "text": "Hice el tour de El Mirador y fue la aventura más increíble de mi vida. Perfectamente organizado, equipo profesional, comida deliciosa en medio de la selva.",
+      "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80"
+    },
+    {
+      "name": "Sarah Johnson",
+      "country": "Estados Unidos",
+      "text": "V-Expedition made our trip to Guatemala unforgettable. The Tikal sunrise tour was worth every penny. Highly recommended!",
+      "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80"
+    }
+  ],
+  "blog": [
+    {
+      "id": "guia-tikal",
+      "title": "Guía completa para visitar Tikal",
+      "category": "Guías",
+      "date": "15 mayo 2026",
+      "image": "https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=600&q=80",
+      "excerpt": "Todo lo que necesitas saber antes de visitar la majestuosa ciudad maya de Tikal: horarios, entradas, mejores épocas y tips.",
+      "content": "Tikal es uno de los sitios arqueológicos más impresionantes del mundo maya. Ubicado en el corazón del Petén, este parque nacional alberga templos milenarios, una biodiversidad increíble y una historia fascinante.\n\n**Mejor época para visitar:** De noviembre a abril (temporada seca). Los amaneceres son espectaculares durante todo el año.\n\n**Consejos:** Lleva ropa ligera, repelente de mosquitos, agua suficiente y calzado cómodo para caminar."
+    },
+    {
+      "id": "que-hacer-flores",
+      "title": "Qué hacer en Flores, Petén",
+      "category": "Destinos",
+      "date": "8 mayo 2026",
+      "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80",
+      "excerpt": "La isla de Flores es el punto de partida perfecto para explorar Petén. Descubre sus calles coloridas, su gastronomía y su ambiente único.",
+      "content": "Flores, la encantadora isla capital de Petén, es mucho más que un punto de partida hacia Tikal. Sus calles empedradas y casas coloniales de colores te transportan a otra época.\n\n**Imperdibles:** Recorrer el malecón al atardecer, visitar la catedral, probar el tapado (sopa tradicional) y navegar en kayak por el lago."
+    },
+    {
+      "id": "cultura-maya",
+      "title": "La cultura maya: pasado y presente en Petén",
+      "category": "Cultura",
+      "date": "1 mayo 2026",
+      "image": "https://images.unsplash.com/photo-1513415756790-2ac1db1297d0?w=600&q=80",
+      "excerpt": "La herencia maya sigue viva en Petén. Conoce las tradiciones, la cosmovisión y las comunidades que mantienen esta cultura milenaria.",
+      "content": "La cultura maya no es solo ruinas y templos. En Petén viven comunidades que preservan la lengua, las tradiciones y la cosmovisión de sus ancestros.\n\n**Lenguas:** El idioma maya itzá aún se habla en algunas comunidades de Petén.\n\n**Tradiciones:** La ceremonia del Wa'xaqib' B'atz' (inicio del calendario maya) sigue celebrándose cada 260 días."
+    }
+  ]
+}
